@@ -228,6 +228,34 @@ if (container) {
             }
         },
         {
+            name: 'Shadow Dexterous Hand (24-DoF)', ctx: 'In-hand reorientation \u00b7 PPO from scratch, MuJoCo Warp',
+            parts: () => {
+                // Palm-up on its forearm housing, as in the training scene. Fingers are jointed
+                // chains curling up around a cube resting in the palm; fingertips are the accents.
+                const p = [
+                    cyl([-0.62, 0.36, 0], [-0.36, 0.36, 0], 0.17),                  // forearm / motor housing (shortened so the hand fills the plate)
+                    disk([-0.36, 0.36, 0], [1, 0, 0], 0.17),                         // housing end cap
+                    cyl([-0.36, 0.36, 0], [-0.17, 0.36, 0], 0.08),                   // wrist
+                    box([0.06, 0.34, 0], [0.44, 0.09, 0.4]),                         // palm
+                ];
+                // four fingers: knuckle -> proximal -> middle -> distal, curled upward
+                for (const [z, len] of [[-0.14, 0.92], [-0.047, 1.0], [0.047, 0.98], [0.14, 0.88]]) {
+                    const k = [0.28, 0.39, z];
+                    p.push(...chain([k, [0.28 + 0.12 * len, 0.47, z], [0.28 + 0.19 * len, 0.6 * len + 0.0, z], [0.28 + 0.14 * len, 0.72 * len, z * 0.9]], 0.032, 0.026, true));   // tips curl back over the cube
+                }
+                // thumb from the side of the palm, opposing the fingers
+                p.push(...chain([[0.0, 0.37, 0.2], [0.1, 0.46, 0.31], [0.21, 0.56, 0.32], [0.29, 0.64, 0.26]], 0.034, 0.027, true));
+                // the cube in the palm, drawn as its 12 edges and turned 30 degrees
+                const c = [0.1, 0.53, 0], h = 0.13, a = Math.PI / 6;
+                const V = (sx, sy, sz) => [c[0] + h * (sx * Math.cos(a) - sz * Math.sin(a)), c[1] + h * sy, c[2] + h * (sx * Math.sin(a) + sz * Math.cos(a))];
+                for (const [u, v] of [[[-1,-1,-1],[1,-1,-1]],[[-1,1,-1],[1,1,-1]],[[-1,-1,1],[1,-1,1]],[[-1,1,1],[1,1,1]],
+                                      [[-1,-1,-1],[-1,1,-1]],[[1,-1,-1],[1,1,-1]],[[-1,-1,1],[-1,1,1]],[[1,-1,1],[1,1,1]],
+                                      [[-1,-1,-1],[-1,-1,1]],[[1,-1,-1],[1,-1,1]],[[-1,1,-1],[-1,1,1]],[[1,1,-1],[1,1,1]]])
+                    p.push(cyl(V(...u), V(...v), 0.008, true));
+                return p;
+            }
+        },
+        {
             name: 'KUKA LBR Med 7 + PI hexapod', ctx: 'IHSI · ARPA-H MarginDx · impedance force control',
             parts: () => {
                 const p = [disk([0.55, 0.02, 0], [0, 1, 0], 0.42), disk([0.55, 0.42, 0], [0, 1, 0], 0.3),
@@ -592,3 +620,43 @@ document.querySelectorAll('.demo-embed').forEach((embed) => {
         launch.replaceWith(frame);
     });
 });
+
+
+// Keep hyphenated words (dual-arm, pick-and-place, end-to-end) on one line instead of
+// letting the browser split them at the hyphen.
+(() => {
+    const re = /[A-Za-z0-9.]+(?:-[A-Za-z0-9.]+)+/g;
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode: n => {
+            const el = n.parentElement;
+            if (!el || el.closest('script, style, .nobr, #canvas-container')) return NodeFilter.FILTER_REJECT;
+            re.lastIndex = 0;
+            return re.test(n.textContent) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+        }
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const n of nodes) {
+        const frag = document.createDocumentFragment();
+        let last = 0, m;
+        re.lastIndex = 0;
+        while ((m = re.exec(n.textContent))) {
+            frag.append(n.textContent.slice(last, m.index));
+            const span = document.createElement('span');
+            span.className = 'nobr';
+            span.textContent = m[0];
+            frag.append(span);
+            last = m.index + m[0].length;
+        }
+        frag.append(n.textContent.slice(last));
+        // inside flex/grid containers bare text is one layout item; keep it one item
+        const d = getComputedStyle(n.parentElement).display;
+        if (/flex|grid/.test(d)) {
+            const run = document.createElement('span');
+            run.append(frag);
+            n.replaceWith(run);
+        } else {
+            n.replaceWith(frag);
+        }
+    }
+})();

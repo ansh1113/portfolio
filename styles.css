@@ -418,7 +418,7 @@ section {
   border: 1px solid var(--rule-strong);
   background: var(--rule);
 }
-.core-strengths span {
+.core-strengths > span {
   flex: 1 1 auto;
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   font-family: var(--font-sans);
@@ -430,7 +430,7 @@ section {
   background: var(--paper-2);
   border-radius: 0;
 }
-.core-strengths span i { color: var(--signal); }
+.core-strengths > span i { color: var(--signal); }
 
 /* --- SKILLS: spec sheet --- */
 .skills-container {
@@ -451,7 +451,7 @@ section {
 }
 .skill-category h3 i { color: var(--signal); font-size: 0.85rem; }
 .tag-list { display: flex; flex-direction: column; gap: 0; }
-.tag-list span {
+.tag-list > span {
   font-family: var(--font-sans);
   font-size: 0.88rem;
   color: var(--ink-2);
@@ -462,12 +462,12 @@ section {
   position: relative;
   transition: color 0.2s ease, padding-left 0.2s ease;
 }
-.tag-list span::before {
+.tag-list > span::before {
   content: ''; position: absolute; left: 0; top: 50%;
   width: 5px; height: 1px; background: var(--muted);
 }
-.tag-list span:hover { color: var(--ink); padding-left: 1.4rem; background: transparent; }
-.tag-list span:hover::before { background: var(--signal); width: 10px; }
+.tag-list > span:hover { color: var(--ink); padding-left: 1.4rem; background: transparent; }
+.tag-list > span:hover::before { background: var(--signal); width: 10px; }
 
 /* --- EXPERIENCE / EDUCATION LOG --- */
 .timeline-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 4.5rem; }
@@ -580,7 +580,7 @@ section {
   margin-bottom: 1.5rem;
   border-top: 1px solid var(--rule);
 }
-.metric-row span {
+.metric-row > span {
   font-family: var(--font-mono);
   font-size: 0.74rem;
   color: var(--ink);
@@ -590,7 +590,7 @@ section {
   border-radius: 0;
   position: relative;
 }
-.metric-row span::before {
+.metric-row > span::before {
   content: ''; position: absolute; left: 0; top: 50%;
   width: 6px; height: 6px; transform: translateY(-50%);
   background: var(--signal);
@@ -841,12 +841,12 @@ h1, h2, h3, h4,
 .highlight-desc,
 .highlight-text,
 .console-text,
-.metric-row span,
+.metric-row > span,
 .log-project,
 .case-gifs figcaption,
 .highlight-media figcaption { text-wrap: balance; }
 /* running text: avoid a lone last word, keep natural rag */
-p, li, .tag-list span, .section-intro { text-wrap: pretty; }
+p, li, .tag-list > span, .section-intro { text-wrap: pretty; }
 /* never split these mid-token */
 .log-date, .tag, .status-indicator, .btn, .project-links a, .nav-links a, .logo-sub,
 .demo-embed-cta, .demo-embed-cta small { white-space: nowrap; text-wrap: nowrap; }

@@ -176,17 +176,23 @@
         </div>
       </div>
 
-      <!-- O-VLA -->
+      <!-- Dexterous In-Hand Manipulation -->
       <div class="highlight-card">
-        <i class="fas fa-shield-halved highlight-icon"></i>
-        <h3><span class="nobr">O-VLA</span>: Trajectory Optimization Safety Layer</h3>
+        <i class="fas fa-hand-sparkles highlight-icon"></i>
+        <h3>Dexterous In-Hand Manipulation with RL</h3>
         <p class="highlight-desc">
-          A morphology-agnostic optimizer that turns unsafe VLA-generated
-          trajectories into collision-free, constraint-satisfying motion.
+          A 24-joint Shadow Hand turns objects to any orientation, trained with PPO
+          written from scratch on 8,192 GPU-parallel hands. It keeps working with late
+          motor commands and on objects it never saw.
         </p>
         <div class="metric-row">
-          <span>100% constraint satisfaction</span>
-          <span>5 morphologies, 6-23 DOF</span>
+          <span>83% over 8 objects, 7 unseen</span>
+          <span>50 ms delay: 9% → 70%</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/ansh1113/dexterous-manipulation-rl" target="_blank" rel="noopener">
+            <i class="fab fa-github"></i> Code
+          </a>
         </div>
       </div>
 
@@ -497,9 +503,11 @@
         <h3><i class="fas fa-brain"></i> Robot Learning</h3>
         <div class="tag-list">
           <span>Imitation Learning (Diffusion Policy, ACT)</span>
+          <span>Reinforcement Learning (PPO from scratch, Asymmetric Actor-Critic)</span>
           <span>VLA Models / pi0 Fine-Tuning</span>
           <span>DAgger / Policy Improvement</span>
-          <span>Reinforcement Learning (PPO)</span>
+          <span>Domain Randomization / Curriculum Learning</span>
+          <span>Ablations / Robustness Stress Testing</span>
           <span>Vision-Language Models</span>
           <span>Transformers / ViTs / Cross-Attention</span>
           <span>Contrastive Learning</span>
@@ -513,6 +521,7 @@
         <h3><i class="fas fa-hand"></i> Manipulation</h3>
         <div class="tag-list">
           <span>Dual-Arm Collision-Aware Planning (RRT)</span>
+          <span>Dexterous In-Hand Manipulation</span>
           <span>Bi-Manual Manipulation</span>
           <span>Force / Impedance Control</span>
           <span>Jacobian IK / Inverse Dynamics</span>
@@ -554,7 +563,8 @@
       <div class="skill-category">
         <h3><i class="fas fa-cube"></i> Simulation &amp; Software</h3>
         <div class="tag-list">
-          <span>MuJoCo (incl. WASM / three.js)</span>
+          <span>MuJoCo / MuJoCo Warp (GPU) / WASM</span>
+          <span>GPU-Parallel Training (8k envs, cloud GPUs)</span>
           <span>Isaac Sim / Isaac Gym</span>
           <span>Gazebo</span>
           <span>PyBullet</span>
@@ -596,6 +606,69 @@
     </p>
 
     <div class="projects-grid">
+
+      <!-- Dexterous In-Hand Manipulation -->
+      <div class="project-card featured">
+
+        <div class="project-thumbnail">
+          <img src="dex_cube_multi_goal.gif" alt="Shadow Hand turning a cube to a sequence of random target orientations" loading="lazy">
+        </div>
+
+        <div class="project-content">
+
+          <h3>Dexterous In-Hand Reorientation, Robust to Actuation Delay</h3>
+
+          <div class="tags">
+            <span class="tag">PPO from scratch</span>
+            <span class="tag">PyTorch</span>
+            <span class="tag">MuJoCo Warp</span>
+            <span class="tag">Shadow Hand</span>
+            <span class="tag">Domain Randomization</span>
+          </div>
+
+          <p class="project-desc">
+            A 24-joint Shadow Hand learns to turn an object in its palm to any 3D
+            orientation. PPO implemented from scratch in PyTorch, trained on 8,192
+            GPU-parallel hands (one RTX 4090), with staged training that adds motor
+            delay and procedurally generated shapes.
+          </p>
+
+          <div class="metric-row">
+            <span>83% success over 8 objects, 7 never seen in training</span>
+            <span>at 50 ms motor delay: 9% → 70% (v1 → final)</span>
+            <span>3 seeds, 6 ablations, stress tests beyond training ranges</span>
+          </div>
+
+          <details class="case-study">
+            <summary>Case study</summary>
+            <div class="case-study-body">
+              <p><span class="case-label">Problem:</span> the first policy (v1) reached 75% across the test objects, but fell to 0% when motor commands arrived 100 ms late, which real robots always do.</p>
+              <p><span class="case-label">My contribution:</span> wrote PPO with GAE, value clipping and a KL-adaptive learning rate; an asymmetric actor-critic whose critic sees privileged simulator state; randomization over 54 physics parameters, sensor noise and 0–100 ms delay; procedurally generated training shapes; and a benchmark, ablations and stress tests, all on GPU simulation (about 70 GPU-hours on rented 4090s).</p>
+              <p><span class="case-label">Finding:</span> one from-scratch run with every change at once (v2) stalled at 57% on its own training mix; adding one change at a time to v1 beat it (83% vs. 70% with no delay). Delay randomization alone took cube success at 100 ms from 2% to 79%.</p>
+              <p><span class="case-label">Engineering:</span> found that MuJoCo 4 silently ignored runtime mass changes on the CPU path, which had skewed every light- and heavy-object evaluation; fixed it, added a regression test and re-ran all evaluations.</p>
+              <p><span class="case-label">Limitation:</span> simulation only, with the object pose given by the simulator. Long and round objects are hardest (dumbbell 43%); next are curved training shapes and a vision-based student policy.</p>
+
+              <div class="case-gifs">
+                <figure>
+                  <img src="dex_cube_delay100ms.gif" alt="Cube reoriented with every action executed 100 ms late" loading="lazy">
+                  <figcaption>Cube, every action 100 ms late</figcaption>
+                </figure>
+                <figure>
+                  <img src="dex_capsule_delay50ms.gif" alt="Capsule never seen in training, reoriented with 50 ms delay" loading="lazy">
+                  <figcaption>Capsule (never seen), 50 ms delay</figcaption>
+                </figure>
+              </div>
+            </div>
+          </details>
+
+          <div class="project-links">
+            <a href="https://github.com/ansh1113/dexterous-manipulation-rl" target="_blank">
+              <i class="fab fa-github"></i> Code
+            </a>
+          </div>
+
+        </div>
+      </div>
 
       <!-- Humanoid Motion Planning -->
       <div class="project-card featured">
