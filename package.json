@@ -1,6 +1,0 @@
-{
-  "dependencies": {
-    "cannon-es": "^0.20.0",
-    "three.js": "^0.77.1"
-  }
-}

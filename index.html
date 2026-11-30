@@ -25,7 +25,6 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 
@@ -44,33 +43,9 @@
 
 <body>
 
-  <!-- BOOT SEQUENCE OVERLAY -->
-  <div id="boot-screen">
-    <div class="boot-content">
-      <div class="boot-logo">&lt;AB /&gt;</div>
-
-      <div class="boot-terminal">
-        <p class="boot-line" data-delay="0">> INITIALIZING...</p>
-        <p class="boot-line" data-delay="250">> LOADING PROFILE...</p>
-        <p class="boot-line success" data-delay="500">> READY</p>
-      </div>
-
-      <div class="boot-progress">
-        <div class="boot-progress-bar"></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="cursor-dot" data-cursor-dot></div>
-  <div class="cursor-outline" data-cursor-outline></div>
-
   <div id="bg-canvas-container"></div>
 
-  <!-- FLOATING PARTICLES CONTAINER -->
-  <div id="particles-container"></div>
-
   <div class="grid-overlay"></div>
-  <div class="scanline"></div>
 
   <nav>
     <div class="logo">Ansh Bhansali <span class="logo-sub">Robotics</span></div>
@@ -103,18 +78,15 @@
 
         <div class="console-box">
           <p class="console-text">
-            <span class="prompt">></span>
             I build learning-enabled robotic systems that perceive, plan,
             and act safely in the physical world.
           </p>
 
           <p class="console-text">
-            <span class="prompt">></span>
             Robotics Engineering Intern @ AgRobotics
           </p>
 
           <p class="console-text">
-            <span class="prompt">></span>
             Master's in Autonomy &amp; Robotics @ UIUC, graduating Dec 2026
           </p>
         </div>
@@ -630,7 +602,6 @@
 
         <div class="project-thumbnail">
           <img src="locomotion.gif" alt="Locomotion Demo" loading="lazy">
-          <div class="thumbnail-overlay"><i class="fas fa-expand"></i></div>
         </div>
 
         <div class="project-content">
@@ -679,7 +650,6 @@
 
         <div class="project-thumbnail">
           <img src="ovla_trajectory.png" alt="O-VLA Trajectory Optimization" loading="lazy">
-          <div class="thumbnail-overlay"><i class="fas fa-expand"></i></div>
         </div>
 
         <div class="project-content">
@@ -728,7 +698,6 @@
 
         <div class="project-thumbnail">
           <img src="diffusion_pick.gif" alt="Visuomotor Diffusion Policy re-grasping after a failed pick" loading="lazy">
-          <div class="thumbnail-overlay"><i class="fas fa-expand"></i></div>
         </div>
 
         <div class="project-content">
@@ -801,7 +770,6 @@
 
         <div class="project-thumbnail">
           <img src="mujoco_web_demo.jpg" alt="MuJoCo Web Demo: Unitree G1 Balance" loading="lazy">
-          <div class="thumbnail-overlay"><i class="fas fa-expand"></i></div>
         </div>
 
         <div class="project-content">
@@ -837,7 +805,6 @@
 
         <div class="project-thumbnail">
           <img src="vla.gif" alt="VLA Project Demo" loading="lazy">
-          <div class="thumbnail-overlay"><i class="fas fa-expand"></i></div>
         </div>
 
         <div class="project-content">
@@ -886,7 +853,6 @@
 
         <div class="project-thumbnail">
           <img src="vlm_nav_gem.gif" alt="VLM Navigation Demo" loading="lazy">
-          <div class="thumbnail-overlay"><i class="fas fa-expand"></i></div>
         </div>
 
         <div class="project-content">
@@ -918,7 +884,6 @@
 
         <div class="project-thumbnail">
           <img src="6d.jpg" alt="6D Pose Estimation Demo" loading="lazy">
-          <div class="thumbnail-overlay"><i class="fas fa-expand"></i></div>
         </div>
 
         <div class="project-content">
@@ -950,7 +915,6 @@
 
         <div class="project-thumbnail">
           <img src="AutoShield GEM.gif" alt="AutoShield Demo" loading="lazy">
-          <div class="thumbnail-overlay"><i class="fas fa-expand"></i></div>
         </div>
 
         <div class="project-content">
@@ -981,7 +945,6 @@
 
         <div class="project-thumbnail">
           <img src="crossvit_attention.png" alt="CrossViT Cross-Attention Maps" loading="lazy">
-          <div class="thumbnail-overlay"><i class="fas fa-expand"></i></div>
         </div>
 
         <div class="project-content">
@@ -1028,7 +991,6 @@
 
         <div class="project-thumbnail">
           <img src="ECE598JK_demo.gif" alt="Dynamic Handover Demo" loading="lazy">
-          <div class="thumbnail-overlay"><i class="fas fa-expand"></i></div>
         </div>
 
         <div class="project-content">
@@ -1146,7 +1108,6 @@
 
         <div class="project-thumbnail">
           <img src="emg.gif" alt="EMG Prosthetic Arm Demo" loading="lazy">
-          <div class="thumbnail-overlay"><i class="fas fa-expand"></i></div>
         </div>
 
         <div class="project-content">
@@ -1189,32 +1150,21 @@
 
         <div class="terminal-header">
 
-          <div class="buttons">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
-          </div>
-
           <span class="title">
             Research statement
           </span>
 
         </div>
 
-        <div
-          class="terminal-body"
-          id="typewriter-text"
-        >
+        <div class="terminal-body">
 
           <p class="highlight-text">
             Robots that learn tasks from watching humans, then execute them
             safely in the real world.
           </p>
 
-          <br>
 
           <p>
-            <span class="prompt">></span>
             <span class="comment">What I'm exploring</span>
           </p>
 
@@ -1225,10 +1175,8 @@
             <strong>trajectory optimization safety layers</strong>.
           </p>
 
-          <br>
 
           <p>
-            <span class="prompt">></span>
             <span class="comment">About me</span>
           </p>
 

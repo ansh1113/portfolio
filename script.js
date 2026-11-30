@@ -1,35 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-// --- 0. BOOT SEQUENCE ---
-const bootScreen = document.getElementById('boot-screen');
-if (bootScreen) {
-    const bootLines = document.querySelectorAll('.boot-line');
-    const progressBar = document.querySelector('.boot-progress-bar');
-    
-    // Animate each line appearing
-    bootLines.forEach((line, index) => {
-        const delay = parseInt(line.dataset.delay) || 0;
-        setTimeout(() => {
-            line.classList.add('visible');
-        }, delay);
-    });
-    
-    // Progress bar animation
-    if (progressBar) {
-        progressBar.style.animation = 'bootProgress 1s ease-out forwards';
-    }
-    
-    // Hide boot screen quickly - short sequence, don't make people wait
-    setTimeout(() => {
-        bootScreen.classList.add('fade-out');
-        setTimeout(() => {
-            bootScreen.style.display = 'none';
-        }, 400);
-    }, 1000);
-}
-
-// --- 1. GSAP SCROLL ANIMATIONS ---
+// --- 1. SCROLL ANIMATIONS ---
 setTimeout(() => {
     if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
         gsap.registerPlugin(ScrollTrigger);
@@ -58,56 +30,7 @@ setTimeout(() => {
     }
 }, 100);
 
-// --- 2. ROBOTIC CURSOR ---
-const cursorDot = document.querySelector('[data-cursor-dot]');
-const cursorOutline = document.querySelector('[data-cursor-outline]');
-
-if(cursorDot && cursorOutline) {
-    window.addEventListener("mousemove", function (e) {
-        const posX = e.clientX;
-        const posY = e.clientY;
-        cursorDot.style.left = `${posX}px`;
-        cursorDot.style.top = `${posY}px`;
-        cursorOutline.animate({ left: `${posX}px`, top: `${posY}px` }, { duration: 400, fill: "forwards" });
-    });
-
-    const clickables = document.querySelectorAll('a, button, .project-card');
-    clickables.forEach(el => {
-        el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
-        el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
-    });
-}
-
-// --- 3. FLOATING PARTICLES ---
-const particlesContainer = document.getElementById('particles-container');
-if (particlesContainer) {
-    const particleCount = 50;
-    
-    for (let i = 0; i < particleCount; i++) {
-        const particle = document.createElement('div');
-        particle.className = 'floating-particle';
-        
-        // Random positioning
-        particle.style.left = Math.random() * 100 + 'vw';
-        particle.style.top = Math.random() * 100 + 'vh';
-        
-        // Random size (1-3px)
-        const size = Math.random() * 2 + 1;
-        particle.style.width = size + 'px';
-        particle.style.height = size + 'px';
-        
-        // Random animation duration and delay
-        particle.style.animationDuration = (Math.random() * 20 + 15) + 's';
-        particle.style.animationDelay = (Math.random() * 10) + 's';
-        
-        // Random opacity
-        particle.style.opacity = Math.random() * 0.5 + 0.1;
-        
-        particlesContainer.appendChild(particle);
-    }
-}
-
-// --- 4. THE "DIGITAL WATERFALL" BACKGROUND ---
+// --- 2. BACKGROUND CONTOUR PLANE ---
 const bgContainer = document.getElementById('bg-canvas-container');
 
 if (bgContainer) {
@@ -174,7 +97,7 @@ if (bgContainer) {
     });
 }
 
-// --- 5. EMBODIMENTS: one point cloud that re-forms into every robot I've worked with ---
+// --- 3. EMBODIMENTS: one point cloud that re-forms into every robot I've worked with ---
 const container = document.getElementById('canvas-container');
 
 if (container) {

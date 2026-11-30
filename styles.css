@@ -21,15 +21,6 @@
   --font-sans: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
 
-  /* aliases so any leftover rule that names the old tokens still resolves */
-  --font-display: var(--font-mono);
-  --font-body: var(--font-sans);
-  --accent: var(--signal);
-  --secondary: var(--ink);
-  --text-main: var(--ink);
-  --text-dim: var(--muted);
-  --bg-dark: var(--paper);
-  --bg-panel: var(--paper-2);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -54,13 +45,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   outline: 2px solid var(--signal);
   outline-offset: 3px;
 }
-
-/* --- Things the lab theme does not use --- */
-#boot-screen,
-.cursor-dot,
-.cursor-outline,
-#particles-container,
-.scanline { display: none !important; }
 
 /* --- Background: engineering paper + faint contour plane --- */
 .grid-overlay {
@@ -173,10 +157,8 @@ h1 {
 .highlight {
   font-style: italic;
   color: var(--signal);
-  -webkit-text-stroke: 0;
   position: relative;
 }
-.highlight::after { content: none; }
 
 .hero-subline {
   font-family: var(--font-mono);
@@ -213,8 +195,7 @@ h1 {
   color: var(--ink);
   padding-top: 0;
 }
-.console-text .prompt { font-size: 0; margin: 0; }
-.console-text .prompt::before {
+.console-text::before {
   content: counter(line, decimal-leading-zero);
   font-family: var(--font-mono);
   font-size: 0.68rem;
@@ -222,7 +203,7 @@ h1 {
   position: relative;
   top: 0.35em;
 }
-.console-text:first-child .prompt::before { top: 0.6em; }
+.console-text:first-child::before { top: 0.6em; }
 
 .cta-group { display: flex; gap: 0.75rem; flex-wrap: wrap; }
 .btn {
@@ -239,10 +220,9 @@ h1 {
   color: var(--paper);
   border: 1px solid var(--ink);
   font-weight: 500;
-  clip-path: none;
 }
 .primary::after { content: '\2192'; font-family: var(--font-sans); }
-.primary:hover { background: var(--signal); border-color: var(--signal); transform: none; box-shadow: none; }
+.primary:hover { background: var(--signal); border-color: var(--signal); }
 .secondary { border: 1px solid var(--ink); color: var(--ink); background: transparent; }
 .secondary:hover { background: var(--ink); color: var(--paper); }
 
@@ -512,7 +492,6 @@ section {
   border-bottom: 1px solid var(--rule);
 }
 .log-entry:last-child { border-bottom: 0; }
-.log-entry::before { content: none; }
 .log-date {
   display: inline-block;
   font-family: var(--font-mono);
@@ -553,8 +532,6 @@ section {
   content: ''; position: absolute; left: 0; top: 0.75em;
   width: 7px; height: 1px; background: var(--signal);
 }
-.log-list li.log-note { font-style: italic; color: var(--muted); font-size: 0.84rem; }
-.log-list li.log-note::before { content: none; }
 .log-list strong { color: var(--ink); font-weight: 600; }
 
 /* --- PROJECTS --- */
@@ -563,7 +540,6 @@ section {
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 1.5rem;
 }
-.featured-grid { grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); }
 
 .project-card {
   position: relative;
@@ -573,8 +549,7 @@ section {
   padding: 1.75rem;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
-.project-card::before, .project-card::after { content: none; }
-.project-card:hover { border-color: var(--ink); background: #fff; transform: none; }
+.project-card:hover { border-color: var(--ink); background: #fff; }
 .project-card h3 {
   font-family: var(--font-serif);
   font-weight: 500;
@@ -586,8 +561,6 @@ section {
 }
 .project-card.compact { padding: 1.6rem; }
 .project-card.compact h3 { font-size: 1.2rem; }
-
-.project-tagline { color: var(--ink); font-size: 0.88rem; margin-bottom: 1rem; }
 
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1rem; }
 .tag {
@@ -749,7 +722,6 @@ section {
   transition: transform 0.5s ease, filter 0.3s ease;
 }
 .project-card.featured:hover .project-thumbnail img { transform: scale(1.03); filter: none; }
-.thumbnail-overlay { display: none; }
 
 .project-content { padding: 1.5rem 1.6rem 1.6rem; display: flex; flex-direction: column; flex-grow: 1; }
 .project-card.featured h3 { margin-bottom: 0.65rem; }
@@ -769,7 +741,6 @@ section {
   padding: 0.7rem 1.5rem;
   border-bottom: 1px solid var(--rule-strong);
 }
-.terminal-header .buttons { display: none; }
 .terminal-header .title {
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -792,7 +763,6 @@ section {
   color: var(--ink);
   min-height: 0;
 }
-.terminal-body br { display: none; }
 .terminal-body > .highlight-text { grid-column: 1; grid-row: 1 / span 4; }
 .terminal-body > p:not(.highlight-text) { grid-column: 2; }
 .terminal-body p {
@@ -801,8 +771,8 @@ section {
   color: var(--ink-2);
 }
 .terminal-body p + p { margin-top: 0.6rem; }
+.terminal-body > p:has(> .comment) { margin-top: 0; }   /* section labels keep their own spacing */
 .terminal-body > p:nth-of-type(2) .comment { margin-top: 0.35rem; }
-.terminal-body .prompt { display: none; }
 .terminal-body .comment {
   display: block;
   margin-top: 1.75rem;
@@ -845,17 +815,14 @@ section {
   border: 0;
   border-right: 1px solid var(--rule-strong);
   border-radius: 0;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
   transition: background 0.2s ease, color 0.2s ease;
   position: relative;
   overflow: visible;
 }
 .contact-card:last-child { border-right: 0; }
 .contact-card i { font-size: 1rem; color: var(--signal); transition: color 0.2s ease; }
-.contact-card::before, .contact-card::after { content: none; }
-.contact-card:hover { background: var(--ink); color: var(--paper); transform: none; box-shadow: none; }
-.contact-card:hover i { color: var(--paper); transform: none; }
+.contact-card:hover { background: var(--ink); color: var(--paper); }
+.contact-card:hover i { color: var(--paper); }
 
 footer {
   padding: 1.75rem 10%;
