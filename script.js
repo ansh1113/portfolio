@@ -230,21 +230,38 @@ if (container) {
         {
             name: 'Shadow Dexterous Hand (24-DoF)', ctx: 'In-hand reorientation \u00b7 PPO from scratch, MuJoCo Warp',
             parts: () => {
-                // Palm-up on its forearm housing, as in the training scene. Fingers are jointed
-                // chains curling up around a cube resting in the palm; fingertips are the accents.
-                const p = [
-                    cyl([-0.62, 0.36, 0], [-0.36, 0.36, 0], 0.17),                  // forearm / motor housing (shortened so the hand fills the plate)
-                    disk([-0.36, 0.36, 0], [1, 0, 0], 0.17),                         // housing end cap
-                    cyl([-0.36, 0.36, 0], [-0.17, 0.36, 0], 0.08),                   // wrist
-                    box([0.06, 0.34, 0], [0.44, 0.09, 0.4]),                         // palm
-                ];
-                // four fingers: knuckle -> proximal -> middle -> distal, curled upward
-                for (const [z, len] of [[-0.14, 0.92], [-0.047, 1.0], [0.047, 0.98], [0.14, 0.88]]) {
-                    const k = [0.28, 0.39, z];
-                    p.push(...chain([k, [0.28 + 0.12 * len, 0.47, z], [0.28 + 0.19 * len, 0.6 * len + 0.0, z], [0.28 + 0.14 * len, 0.72 * len, z * 0.9]], 0.032, 0.026, true));   // tips curl back over the cube
-                }
+                // Drawn as a line drawing (edges, finger centre-lines, joint dots) so it stays
+                // legible from every angle. Palm-up on its forearm housing, fingers curling up
+                // around a cube resting in the palm; fingertips and the cube are the accents.
+                const T = 0.011;
+                const line = (a, b, acc = false) => cyl(a, b, T, acc);
+                const edges = (c, sx, sy, sz, acc = false) => {          // 12 edges of an axis-aligned box
+                    const out = [], hx = sx / 2, hy = sy / 2, hz = sz / 2;
+                    const P = (i, j, k) => [c[0] + i * hx, c[1] + j * hy, c[2] + k * hz];
+                    for (const j of [-1, 1]) for (const k of [-1, 1]) out.push(line(P(-1, j, k), P(1, j, k), acc));
+                    for (const i of [-1, 1]) for (const k of [-1, 1]) out.push(line(P(i, -1, k), P(i, 1, k), acc));
+                    for (const i of [-1, 1]) for (const j of [-1, 1]) out.push(line(P(i, j, -1), P(i, j, 1), acc));
+                    return out;
+                };
+                const p = [];
+                // forearm housing: two end rings and six lengthwise lines
+                const R = 0.16, x0 = -0.62, x1 = -0.36, cy = 0.36;
+                p.push(ring([x0, cy, 0], [1, 0, 0], R, 0.008), ring([x1, cy, 0], [1, 0, 0], R, 0.008));
+                for (let k = 0; k < 6; k++) { const t = k / 6 * Math.PI * 2; p.push(line([x0, cy + R * Math.cos(t), R * Math.sin(t)], [x1, cy + R * Math.cos(t), R * Math.sin(t)])); }
+                // wrist: a short neck of four lines into the palm
+                for (const [dy, dz] of [[0.06, 0.06], [0.06, -0.06], [-0.04, 0.06], [-0.04, -0.06]]) p.push(line([x1, cy + dy, dz], [-0.16, 0.34 + dy * 0.5, dz * 1.4]));
+                // palm as a box outline
+                p.push(...edges([0.06, 0.34, 0], 0.44, 0.09, 0.4));
+                // four fingers: knuckle -> proximal -> middle -> tip, curling back over the cube
+                const finger = pts => {
+                    for (let i = 0; i < pts.length - 1; i++) p.push(line(pts[i], pts[i + 1]));
+                    for (let i = 0; i < pts.length - 1; i++) p.push(sph(pts[i], 0.022));      // joint dots
+                    p.push(sph(pts[pts.length - 1], 0.03, true));                            // fingertip
+                };
+                for (const [z, len] of [[-0.14, 0.92], [-0.047, 1.0], [0.047, 0.98], [0.14, 0.88]])
+                    finger([[0.28, 0.39, z], [0.28 + 0.12 * len, 0.47, z], [0.28 + 0.19 * len, 0.6 * len, z], [0.28 + 0.14 * len, 0.72 * len, z * 0.9]]);
                 // thumb from the side of the palm, opposing the fingers
-                p.push(...chain([[0.0, 0.37, 0.2], [0.1, 0.46, 0.31], [0.21, 0.56, 0.32], [0.29, 0.64, 0.26]], 0.034, 0.027, true));
+                finger([[0.0, 0.37, 0.2], [0.1, 0.46, 0.31], [0.21, 0.56, 0.32], [0.29, 0.64, 0.26]]);
                 // the cube in the palm, drawn as its 12 edges and turned 30 degrees
                 const c = [0.1, 0.53, 0], h = 0.13, a = Math.PI / 6;
                 const V = (sx, sy, sz) => [c[0] + h * (sx * Math.cos(a) - sz * Math.sin(a)), c[1] + h * sy, c[2] + h * (sx * Math.sin(a) + sz * Math.cos(a))];
