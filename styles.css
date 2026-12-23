@@ -12,8 +12,8 @@
   --muted: #6f6c64;          /* secondary text */
   --rule: #d6d2c8;           /* hairlines */
   --rule-strong: #121212;
-  --signal: #d4440f;         /* single accent: safety orange */
-  --signal-soft: rgba(212, 68, 15, 0.08);
+  --signal: #1f3fae;         /* single accent: cobalt */
+  --signal-soft: rgba(31, 63, 174, 0.08);
   --grid-minor: rgba(18, 18, 18, 0.035);
   --grid-major: rgba(18, 18, 18, 0.06);
 

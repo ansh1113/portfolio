@@ -103,7 +103,7 @@ const container = document.getElementById('canvas-container');
 if (container) {
     const N = 3600;                       // same particle count for every body
     const INK = [0.07, 0.07, 0.07];
-    const SIGNAL = [0.83, 0.27, 0.06];
+    const SIGNAL = [0.014, 0.050, 0.423];
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // ---------- geometry samplers (surface points on simple solids) ----------
@@ -521,7 +521,7 @@ if (container) {
     });
 
     // ---------- transition: scan-and-rebuild ----------
-    // An orange scan ring climbs the figure. As it passes a height, that slice of the
+    // A cobalt scan ring climbs the figure. As it passes a height, that slice of the
     // old body lifts off, travels out to the ring, and is laid back down as the same
     // slice of the next body - disassembly and assembly in one upward pass.
     const HOLD = 4.2, MORPH = 2.8;
@@ -545,7 +545,7 @@ if (container) {
     const scan = new THREE.Group();
     const ringPts = [];
     for (let i = 0; i <= 128; i++) { const a = i / 128 * Math.PI * 2; ringPts.push(new THREE.Vector3(Math.cos(a) * RS, 0, Math.sin(a) * RS)); }
-    const scanMat = new THREE.LineBasicMaterial({ color: 0xd4440f, transparent: true, opacity: 0 });
+    const scanMat = new THREE.LineBasicMaterial({ color: 0x1f3fae, transparent: true, opacity: 0 });
     scan.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ringPts), scanMat));
     const marks = [];
     for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2; marks.push(new THREE.Vector3(Math.cos(a) * (RS - 0.12), 0, Math.sin(a) * (RS - 0.12)), new THREE.Vector3(Math.cos(a) * (RS + 0.12), 0, Math.sin(a) * (RS + 0.12))); }
