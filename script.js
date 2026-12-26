@@ -289,7 +289,7 @@ if (container) {
             }
         },
         {
-            name: 'Unitree G1 humanoid', ctx: 'Whole-body motion planning · capture-point balance',
+            name: 'Unitree G1 humanoid', ctx: 'Loco-manipulation · whole-body QP, push recovery',
             parts: () => {
                 const p = [sph([0, 1.6, 0], 0.11), box([0, 1.62, 0.09], [0.12, 0.04, 0.03], true),
                            box([0, 1.2, 0], [0.34, 0.46, 0.2]), box([0, 0.88, 0], [0.28, 0.14, 0.18])];

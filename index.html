@@ -191,17 +191,18 @@
         </div>
       </div>
 
-      <!-- Humanoid Motion Planning -->
+      <!-- G1 Loco-Manipulation -->
       <div class="highlight-card">
         <i class="fas fa-person-walking highlight-icon"></i>
-        <h3>Humanoid <span class="nobr">Whole-Body</span> Motion Planning</h3>
+        <h3>Humanoid Loco-Manipulation on the Unitree G1</h3>
         <p class="highlight-desc">
-          ZMP preview control, A* footstep planning, and MPC balance
-          optimization for the Unitree G1, with RL-based locomotion.
+          A simulated G1 that carries objects, climbs stairs it sees only through its
+          depth camera, and catches itself when shoved, all in one model-based
+          control loop.
         </p>
         <div class="metric-row">
-          <span>49% lower energy vs. PD baseline</span>
-          <span>75%+ task success (MuJoCo)</span>
+          <span>191 / 192 benchmark runs completed</span>
+          <span>survives 92% of 15 N·s shoves, equal to Unitree's RL policy</span>
         </div>
       </div>
 
@@ -518,6 +519,7 @@
           <span>Dual-Arm Collision-Aware Planning (RRT)</span>
           <span>Dexterous In-Hand Manipulation</span>
           <span>Bi-Manual Manipulation</span>
+          <span>Humanoid Loco-Manipulation</span>
           <span>Force / Impedance Control</span>
           <span>Jacobian IK / Inverse Dynamics</span>
           <span>Teleoperation (GELLO)</span>
@@ -532,6 +534,7 @@
         <div class="tag-list">
           <span>Trajectory Optimization</span>
           <span>MPC / ZMP Control</span>
+          <span>Whole-Body Control (Inverse-Dynamics QP)</span>
           <span>Capture-Point Balance Control</span>
           <span>Control Barrier Functions</span>
           <span>QP Solvers (ProxQP)</span>
@@ -664,6 +667,76 @@
         </div>
       </div>
 
+      <!-- G1 Loco-Manipulation -->
+      <div class="project-card featured">
+
+        <div class="project-thumbnail">
+          <img src="g1_delivery.gif" alt="Unitree G1 walking to a can, picking it up and carrying it to another stand" loading="lazy">
+        </div>
+
+        <div class="project-content">
+
+          <h3>Humanoid Loco-Manipulation on the Unitree G1</h3>
+
+          <div class="tags">
+            <span class="tag">Unitree G1</span>
+            <span class="tag">Whole-Body QP</span>
+            <span class="tag">MPC</span>
+            <span class="tag">Depth Perception</span>
+            <span class="tag">MuJoCo</span>
+          </div>
+
+          <p class="project-desc">
+            A simulated G1 picks up objects, carries them around obstacles and sets them
+            down, crosses stairs, ramps, loose stones and soft ground, and recovers from
+            shoves. One closed loop of model-based control, tested on robots with randomly
+            wrong sensors, motors and masses.
+          </p>
+
+          <div class="metric-row">
+            <span>191 / 192 deliveries, stairs and reach missions</span>
+            <span>142 / 144 ramps, loose stones and soft ground</span>
+            <span>survives 92% of 15 N·s shoves, equal to Unitree's RL policy</span>
+          </div>
+
+          <details class="case-study">
+            <summary>Case study</summary>
+            <div class="case-study-body">
+              <p><span class="case-label">Problem:</span> my earlier G1 project had footstep planning, balance and walk-and-reach as separate pieces. I rebuilt it from scratch as one closed loop that has to work on imperfect robots.</p>
+              <p><span class="case-label">My contribution:</span> A* footstep planning, a 100 Hz MPC that adapts both where and when the robot steps, a 500 Hz inverse-dynamics QP over all 29 joints, terrain mapping from the depth camera with replanning in mid-stride, state estimation with delay compensation, and three-finger grasping.</p>
+              <p><span class="case-label">Finding:</span> stepping is what saves the robot. At 20 N·s, fixed footsteps never survive; adapting step position survives 34%, and adding step timing raises that to 86%, against 91% for Unitree's pretrained RL policy.</p>
+              <p><span class="case-label">Limitation:</span> simulation only. On randomly imperfect robots the RL policy still handles the hardest shoves better (89% vs. 67% at 20 N·s), and grasping is limited to upright cylinders.</p>
+
+              <div class="case-gifs">
+                <figure>
+                  <img src="g1_push_falls.gif" alt="G1 falls after a shove when its footsteps are fixed" loading="lazy">
+                  <figcaption>Fixed footsteps: falls</figcaption>
+                </figure>
+                <figure>
+                  <img src="g1_push_recovers.gif" alt="G1 recovers from the same shove by changing where and when it steps" loading="lazy">
+                  <figcaption>Same shove, adaptive steps: recovers</figcaption>
+                </figure>
+                <figure>
+                  <img src="g1_stairs.gif" alt="G1 climbing stairs known only from its depth camera" loading="lazy">
+                  <figcaption>Stairs, seen only by its camera</figcaption>
+                </figure>
+                <figure>
+                  <img src="g1_stones.gif" alt="G1 crossing loose stones" loading="lazy">
+                  <figcaption>Crossing loose stones</figcaption>
+                </figure>
+              </div>
+            </div>
+          </details>
+
+          <div class="project-links">
+            <a href="https://github.com/ansh1113/g1-loco-manipulation" target="_blank">
+              <i class="fab fa-github"></i> Code
+            </a>
+          </div>
+
+        </div>
+      </div>
+
       <!-- Diffusion Pick -->
       <div class="project-card featured">
 
@@ -766,85 +839,6 @@
         </div>
       </div>
 
-      <!-- Humanoid Motion Planning -->
-      <div class="project-card featured">
-
-        <div class="project-thumbnail">
-          <img src="locomotion.gif" alt="Locomotion Demo" loading="lazy">
-        </div>
-
-        <div class="project-content">
-
-          <h3>Humanoid <span class="nobr">Whole-Body</span> Motion Planning</h3>
-
-          <div class="tags">
-            <span class="tag">Unitree G1</span>
-            <span class="tag">MPC</span>
-            <span class="tag">ZMP</span>
-            <span class="tag">RL</span>
-          </div>
-
-          <p class="project-desc">
-            A whole-body stack using ZMP preview control, A* footstep planning, and
-            MPC balance optimization, integrated with RL-based locomotion and Jacobian
-            IK for coordinated walk-and-reach tasks on the Unitree G1.
-          </p>
-
-          <div class="metric-row">
-            <span>49% lower energy vs. PD control</span>
-            <span>stable under 70-80N perturbation</span>
-            <span>75%+ task success</span>
-          </div>
-
-          <details class="case-study">
-            <summary>Case study</summary>
-            <div class="case-study-body">
-              <p><span class="case-label">Problem:</span> standard PD control for humanoid balance is energy-inefficient and struggles to recover from external perturbation.</p>
-              <p><span class="case-label">My contribution:</span> implemented the ZMP preview controller, A* footstep planner, and MPC balance optimization, then integrated RL-based locomotion with Jacobian IK for walk-and-reach tasks.</p>
-              <p><span class="case-label">Limitation:</span> validated in MuJoCo simulation only; not yet tested on physical hardware.</p>
-            </div>
-          </details>
-
-          <div class="project-links">
-            <a href="https://github.com/ansh1113/Humanoid-Motion-Planning" target="_blank">
-              <i class="fab fa-github"></i> Code
-            </a>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- VLM Autonomous Navigation -->
-      <div class="project-card">
-
-        <div class="project-thumbnail">
-          <img src="vlm_nav_gem.gif" alt="VLM Navigation Demo" loading="lazy">
-        </div>
-
-        <div class="project-content">
-
-          <h3><span class="nobr">VLM-Based</span> Autonomous Navigation</h3>
-
-          <div class="tags">
-            <span class="tag">GPT-4o</span>
-            <span class="tag">ROS2</span>
-            <span class="tag">A* Planning</span>
-          </div>
-
-          <p class="project-desc">
-            Intent-based navigation for GEM e4 using GPT-4o for goal localization,
-            BEV perception, and Stanley control. 88% accuracy on KITTI for
-            language-to-goal localization.
-          </p>
-
-          <div class="project-links">
-            <a href="https://github.com/ansh1113/gem_vlm_navigation" target="_blank">
-              <i class="fab fa-github"></i> Code
-            </a>
-          </div>
-        </div>
-      </div>
-
       <!-- O-VLA -->
       <div class="project-card featured">
 
@@ -890,6 +884,37 @@
             </a>
           </div>
 
+        </div>
+      </div>
+
+      <!-- VLM Autonomous Navigation -->
+      <div class="project-card">
+
+        <div class="project-thumbnail">
+          <img src="vlm_nav_gem.gif" alt="VLM Navigation Demo" loading="lazy">
+        </div>
+
+        <div class="project-content">
+
+          <h3><span class="nobr">VLM-Based</span> Autonomous Navigation</h3>
+
+          <div class="tags">
+            <span class="tag">GPT-4o</span>
+            <span class="tag">ROS2</span>
+            <span class="tag">A* Planning</span>
+          </div>
+
+          <p class="project-desc">
+            Intent-based navigation for GEM e4 using GPT-4o for goal localization,
+            BEV perception, and Stanley control. 88% accuracy on KITTI for
+            language-to-goal localization.
+          </p>
+
+          <div class="project-links">
+            <a href="https://github.com/ansh1113/gem_vlm_navigation" target="_blank">
+              <i class="fab fa-github"></i> Code
+            </a>
+          </div>
         </div>
       </div>
 
@@ -1029,6 +1054,54 @@
 
           <div class="project-links">
             <a href="https://github.com/ansh1113/cooking-humanoid-vla/tree/main" target="_blank">
+              <i class="fab fa-github"></i> Code
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Humanoid Motion Planning -->
+      <div class="project-card featured">
+
+        <div class="project-thumbnail">
+          <img src="locomotion.gif" alt="Locomotion Demo" loading="lazy">
+        </div>
+
+        <div class="project-content">
+
+          <h3>Humanoid <span class="nobr">Whole-Body</span> Motion Planning</h3>
+
+          <div class="tags">
+            <span class="tag">Unitree G1</span>
+            <span class="tag">MPC</span>
+            <span class="tag">ZMP</span>
+            <span class="tag">RL</span>
+          </div>
+
+          <p class="project-desc">
+            A whole-body stack using ZMP preview control, A* footstep planning, and
+            MPC balance optimization, integrated with RL-based locomotion and Jacobian
+            IK for coordinated walk-and-reach tasks on the Unitree G1.
+          </p>
+
+          <div class="metric-row">
+            <span>49% lower energy vs. PD control</span>
+            <span>stable under 70-80N perturbation</span>
+            <span>75%+ task success</span>
+          </div>
+
+          <details class="case-study">
+            <summary>Case study</summary>
+            <div class="case-study-body">
+              <p><span class="case-label">Problem:</span> standard PD control for humanoid balance is energy-inefficient and struggles to recover from external perturbation.</p>
+              <p><span class="case-label">My contribution:</span> implemented the ZMP preview controller, A* footstep planner, and MPC balance optimization, then integrated RL-based locomotion with Jacobian IK for walk-and-reach tasks.</p>
+              <p><span class="case-label">Limitation:</span> validated in MuJoCo simulation only; not yet tested on physical hardware.</p>
+            </div>
+          </details>
+
+          <div class="project-links">
+            <a href="https://github.com/ansh1113/Humanoid-Motion-Planning" target="_blank">
               <i class="fab fa-github"></i> Code
             </a>
           </div>
