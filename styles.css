@@ -795,6 +795,43 @@ section {
   margin: 0 0 0.5rem 0;
 }
 
+/* current research thinking: two ideas, then the pipeline as a figure */
+.memo-now { border-top: 1px solid var(--rule-strong); padding: 2.25rem 3rem 2.5rem; }
+.memo-label {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.8px;
+  text-transform: uppercase; color: var(--signal); margin-bottom: 1.25rem;
+}
+.memo-ideas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 2rem 4rem; }
+.memo-ideas h3 {
+  font-family: var(--font-serif); font-weight: 500; font-size: 1.35rem;
+  line-height: 1.25; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 0.6rem;
+}
+.memo-ideas p { font-family: var(--font-serif); font-size: 1.1rem; line-height: 1.65; color: var(--ink-2); }
+.memo-pipeline { margin: 2.25rem 0 0; }
+.memo-pipeline ol {
+  list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  border: 1px solid var(--rule-strong); background: var(--paper);
+}
+.memo-pipeline li { position: relative; padding: 1rem 1rem 1.1rem; border-left: 1px solid var(--rule); }
+.memo-pipeline li:first-child { border-left: 0; }
+.memo-pipeline li + li::before {
+  content: '\2192'; position: absolute; left: 0; top: 50%; transform: translate(-50%, -50%);
+  font-family: var(--font-sans); font-size: 0.85rem; line-height: 1; color: var(--ink);
+  background: var(--paper); padding: 3px 2px;
+}
+.memo-pipeline strong { display: block; font-size: 0.88rem; font-weight: 600; color: var(--ink); }
+.memo-pipeline li > span { display: block; margin-top: 3px; font-size: 0.8rem; line-height: 1.4; color: var(--muted); text-wrap: balance; }
+.memo-pipeline figcaption { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); margin-top: 0.6rem; }
+@media (max-width: 900px) {
+  .memo-now { padding: 1.75rem 1.4rem 2rem; }
+  .memo-ideas { grid-template-columns: minmax(0, 1fr); }
+  .memo-ideas p { font-size: 1.02rem; }
+  .memo-pipeline ol { grid-template-columns: minmax(0, 1fr); }
+  .memo-pipeline li { border-left: 0; border-top: 1px solid var(--rule); }
+  .memo-pipeline li:first-child { border-top: 0; }
+  .memo-pipeline li + li::before { content: '\2193'; left: auto; right: 1rem; top: 0; transform: translateY(-50%); padding: 2px 4px; }
+}
+
 /* --- CONTACT --- */
 .contact-grid {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0;

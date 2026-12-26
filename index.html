@@ -1330,6 +1330,45 @@
 
         </div>
 
+        <div class="memo-now">
+
+          <p class="memo-label">Recent thinking</p>
+
+          <div class="memo-ideas">
+            <div>
+              <h3>A base model that understands the physical world</h3>
+              <p>
+                General-purpose robot models should understand space and physics before
+                they learn any task. One way there is knowledge distillation: during
+                pretraining, specialist models for depth, segmentation, 6D pose, optical
+                flow, affordances, world modeling and inverse dynamics can act as teachers.
+              </p>
+            </div>
+            <div>
+              <h3>New skills from video, not weeks of teleoperation</h3>
+              <p>
+                What a robot knows about its own body should be learned once and reused.
+                What a task looks like should transfer through video. The more physical
+                knowledge the base model starts with, the less task-specific data it
+                should need.
+              </p>
+            </div>
+          </div>
+
+          <figure class="memo-pipeline">
+            <ol>
+              <li><strong>Human video</strong><span>someone folds a towel</span></li>
+              <li><strong>Shared encoder</strong><span>turns motion into latent actions</span></li>
+              <li><strong>Robot decoder</strong><span>one per robot, learned once</span></li>
+              <li><strong>Pseudo-demos</strong><span>as if the robot had done it</span></li>
+              <li><strong>Post-training</strong><span>of the pretrained policy</span></li>
+              <li><strong>New skill</strong><span>for that robot</span></li>
+            </ol>
+            <figcaption>Working idea: from a human video to a new robot skill.</figcaption>
+          </figure>
+
+        </div>
+
       </div>
 
     </div>
