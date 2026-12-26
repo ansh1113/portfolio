@@ -12,8 +12,8 @@
   --muted: #6f6c64;          /* secondary text */
   --rule: #d6d2c8;           /* hairlines */
   --rule-strong: #121212;
-  --signal: #1f3fae;         /* single accent: cobalt */
-  --signal-soft: rgba(31, 63, 174, 0.08);
+  --signal: #121212;         /* accent: ink only, no colour */
+  --signal-soft: rgba(18, 18, 18, 0.08);
   --grid-minor: rgba(18, 18, 18, 0.035);
   --grid-major: rgba(18, 18, 18, 0.06);
 
@@ -222,7 +222,7 @@ h1 {
   font-weight: 500;
 }
 .primary::after { content: '\2192'; font-family: var(--font-sans); }
-.primary:hover { background: var(--signal); border-color: var(--signal); }
+.primary:hover { background: var(--muted); border-color: var(--muted); }
 .secondary { border: 1px solid var(--ink); color: var(--ink); background: transparent; }
 .secondary:hover { background: var(--ink); color: var(--paper); }
 
@@ -276,7 +276,7 @@ h1 {
   background: var(--rule); transition: background 0.2s ease;
 }
 .fig-ticks button:hover::before { background: var(--muted); }
-.fig-ticks button.on::before { background: var(--signal); }
+.fig-ticks button.on::before { background: var(--muted); }
 .fig-ticks button .fill {
   position: absolute; left: 0; top: 6px; height: 2px; width: 0;
   background: var(--ink);
@@ -609,7 +609,7 @@ section {
   transition: color 0.2s ease, border-color 0.2s ease;
 }
 .project-links a::after { content: ' \2197'; font-family: var(--font-sans); }
-.project-links a:hover { color: var(--signal); border-color: var(--signal); background: transparent; }
+.project-links a:hover { color: var(--muted); border-color: var(--muted); background: transparent; }
 .project-links a + a { margin-left: 0; }
 
 /* Case study */
@@ -690,7 +690,7 @@ section {
   white-space: nowrap;
   text-align: center;
 }
-.demo-embed-launch:hover .demo-embed-cta { background: var(--signal); }
+.demo-embed-launch:hover .demo-embed-cta { background: var(--muted); }
 .demo-embed-cta small {
   display: block; margin-top: 4px;
   font-size: 0.62rem; color: rgba(250, 249, 246, 0.7);
